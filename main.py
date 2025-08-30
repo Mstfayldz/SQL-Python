@@ -75,12 +75,50 @@ def basic_sql_operations(cursor):
         records = cursor.fetchall()
         for record in records:
             print(record)
+def sql_insert_delet_update_operations(conn,cursor):
+    #1)INSERT
+      cursor.execute('''INSERT INTO students VALUES (6,'Frank Miller',23,'frank@gmail.com','Miami')''')
+      conn.commit()# burda direk eklediğimiz veriler işlensinki devamıda bu fonksiyon içinde delete update işlemlerini de yapabilelim
+    #2)UPDATE
+      cursor.execute("UPDATE students SET age=24 WHERE id=6")
+      conn.commit()
+      print("----------DENEME AMACLI------------")
+      cursor.execute("SELECT * FROM students ")
+      records = cursor.fetchall()
+      for record in records:
+          print(record)
+    #3)DELETE
+      cursor.execute("DELETE FROM students WHERE id=6")
+      conn.commit()
+def aggregration(cursor):
+    #1)COUNT
+    print("---------AGGREGATION FUNCTIONS BY COUNT------------")
+    cursor.execute('''SELECT COUNT(*) FROM students''')
+    result = cursor.fetchall()#fetchone kullanılabilir çünkü tek bir parametre verecek
+    print(result[0][0])
+   #2)AVERAGE
+    print("-----------AGGREGATİON FUNTIONS BY AVERAGE----------")
+    cursor.execute('''SELECT AVG(age) FROM students''')
+    result= cursor.fetchone()
+    print(result[0])
+    # 2)MAX-MIN
+    print("-----------AGGREGATİON FUNTIONS BY MAX-MIN----------")
+    cursor.execute('''SELECT MAX(age),MIN(age)  FROM students''')
+    result = cursor.fetchone()
+    print(result)
+    # 2)GROUP BY
+    print("-----------AGGREGATİON FUNTIONS BY GROUP BY----------")
+    cursor.execute('''SELECT city ,COUNT(*) FROM students GROUP BY city''')
+    result = cursor.fetchall()
+    print(result)
 def main():
     conn, cursor= create_database()
     try:
         create_tables(cursor)
         insert_sample_data(cursor)
         basic_sql_operations(cursor)
+        sql_insert_delet_update_operations(conn,cursor)
+        aggregration(cursor)
         conn.commit()# bu cursor imleci ile yaptığımız değişiklikleri database uygulamak için
     except sqlite3.Error as e:
         print(e)
