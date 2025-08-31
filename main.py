@@ -33,8 +33,8 @@ def insert_sample_data(cursor):
     courses=[
         (1, 'Python Programming', 'Dr. Anderson',3),
         (2, 'Web Development', 'Prof. Wilson', 4),
-        (3, 'Python Programming', 'Dr. Taylor', 3),
-        (4, 'Python Programming', 'Prof. Garcia', 2)
+        (3, 'Data Science', 'Dr. Taylor', 3),
+        (4, 'Mobile Apps', 'Prof. Garcia', 2)
     ]
     cursor.executemany("INSERT INTO curses VALUES (?,?,?,?)", courses)
     print("sample data is succesful")
